@@ -1,0 +1,207 @@
+{
+  "name": "customer-driven-engineering",
+  "displayName": "Customer Driven Engineering Toolkit",
+  "description": "VS Code extension for Customer Driven Engineering",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cde.newFeedback",
+        "title": "CDE: New Feedback"
+      },
+      {
+        "command": "cde.pasteFeedback",
+        "title": "CDE: Paste Feedback"
+      },
+      {
+        "command": "cde.newSpec",
+        "title": "CDE: New Spec"
+      },
+      {
+        "command": "cde.draftSpec",
+        "title": "CDE: Draft Spec from Feedback"
+      },
+      {
+        "command": "cde.refreshExplorer",
+        "title": "CDE: Refresh View",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "cde.startWorkflow",
+        "title": "CDE: Start Workflow",
+        "category": "CDE"
+      },
+      {
+        "command": "cde.newPersona",
+        "title": "CDE: New Persona",
+        "category": "CDE",
+        "icon": {
+          "light": "resources/account-light.svg",
+          "dark": "resources/account-dark.svg"
+        }
+      },
+      {
+        "command": "cde.newUserStudy",
+        "title": "CDE: New User Study",
+        "category": "CDE",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "cde.summarizeStudy",
+        "title": "CDE: Summarize Study",
+        "category": "CDE",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "cde.recruitUsers",
+        "title": "CDE: Recruit Users",
+        "category": "CDE",
+        "icon": "$(organization)"
+      },
+      {
+        "command": "cde.askAgent",
+        "title": "Ask @cde",
+        "category": "CDE"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "cde.walkthrough",
+        "title": "Customer Driven Engineering Flow",
+        "description": "Master the CDE process: Listen, Define, Deliver.",
+        "steps": [
+          {
+            "id": "cde.step1",
+            "title": "Capture Feedback",
+            "description": "Everything starts with the customer. Log raw feedback to build your evidence locker.",
+            "media": {
+              "markdown": "walkthrough/1-feedback.md"
+            }
+          },
+          {
+            "id": "cde.step2",
+            "title": "Draft with AI",
+            "description": "Don't start from a blank page. Select feedback and let AI draft your User Scenarios.",
+            "media": {
+              "markdown": "walkthrough/2-draft.md"
+            }
+          },
+          {
+            "id": "cde.step3",
+            "title": "Refine Specification",
+            "description": "Formalize the feature with the CDE Constitution: User Stories first, then Metrics.",
+            "media": {
+              "markdown": "walkthrough/3-spec.md"
+            }
+          },
+          {
+            "id": "cde.step4",
+            "title": "Manage Artifacts",
+            "description": "Use the CDE Explorer to manage your personas, feedback, and specs.",
+            "media": {
+              "markdown": "walkthrough/4-explorer.md"
+            }
+          }
+        ]
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "cde-explorer",
+          "title": "CDE",
+          "icon": "resources/cde.svg"
+        }
+      ]
+    },
+    "views": {
+      "cde-explorer": [
+        {
+          "id": "cde.views.explorer",
+          "name": "Explorer"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "cde.refreshExplorer",
+          "when": "view == cde.views.explorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "cde.askAgent",
+          "when": "view == cde.views.explorer"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "cde.draftSpec",
+          "when": "resourceExtname == .md",
+          "group": "cde"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "cde.summarizeStudy",
+          "when": "resourceExtname == .md",
+          "group": "cde"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Customer Driven Engineering",
+      "properties": {
+        "cde.feedbackDir": {
+          "type": "string",
+          "default": "feedback",
+          "description": "Directory to store feedback files"
+        },
+        "cde.specsDir": {
+          "type": "string",
+          "default": "specs",
+          "description": "Directory to store specifications"
+        },
+        "cde.studiesDir": {
+          "type": "string",
+          "default": "studies",
+          "description": "Directory to store user studies"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.90.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.0",
+    "@vscode/test-electron": "^2.3.9",
+    "@types/js-yaml": "^4.0.9"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "gray-matter": "^4.0.3"
+  }
+}
